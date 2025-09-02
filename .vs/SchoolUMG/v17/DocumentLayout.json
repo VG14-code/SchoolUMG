@@ -1,0 +1,292 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{BD380BCC-A8A7-4970-87B6-B691CDDBAFC0}|AccesoDatos\\AccesoDatos.csproj|c:\\users\\victor\\source\\repos\\schoolumg\\accesodatos\\models\\matricula.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BD380BCC-A8A7-4970-87B6-B691CDDBAFC0}|AccesoDatos\\AccesoDatos.csproj|solutionrelative:accesodatos\\models\\matricula.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BD380BCC-A8A7-4970-87B6-B691CDDBAFC0}|AccesoDatos\\AccesoDatos.csproj|c:\\users\\victor\\source\\repos\\schoolumg\\accesodatos\\models\\calificacion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BD380BCC-A8A7-4970-87B6-B691CDDBAFC0}|AccesoDatos\\AccesoDatos.csproj|solutionrelative:accesodatos\\models\\calificacion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BD380BCC-A8A7-4970-87B6-B691CDDBAFC0}|AccesoDatos\\AccesoDatos.csproj|c:\\users\\victor\\source\\repos\\schoolumg\\accesodatos\\models\\profesor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BD380BCC-A8A7-4970-87B6-B691CDDBAFC0}|AccesoDatos\\AccesoDatos.csproj|solutionrelative:accesodatos\\models\\profesor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{652EF7A4-138A-429B-A3C1-D0113D6641B8}|WebApi\\WebApi.csproj|c:\\users\\victor\\source\\repos\\schoolumg\\webapi\\controllers\\weatherforecastcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{652EF7A4-138A-429B-A3C1-D0113D6641B8}|WebApi\\WebApi.csproj|solutionrelative:webapi\\controllers\\weatherforecastcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{652EF7A4-138A-429B-A3C1-D0113D6641B8}|WebApi\\WebApi.csproj|c:\\users\\victor\\source\\repos\\schoolumg\\webapi\\controllers\\profesorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{652EF7A4-138A-429B-A3C1-D0113D6641B8}|WebApi\\WebApi.csproj|solutionrelative:webapi\\controllers\\profesorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{652EF7A4-138A-429B-A3C1-D0113D6641B8}|WebApi\\WebApi.csproj|c:\\users\\victor\\source\\repos\\schoolumg\\webapi\\controllers\\calificacioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{652EF7A4-138A-429B-A3C1-D0113D6641B8}|WebApi\\WebApi.csproj|solutionrelative:webapi\\controllers\\calificacioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{652EF7A4-138A-429B-A3C1-D0113D6641B8}|WebApi\\WebApi.csproj|c:\\users\\victor\\source\\repos\\schoolumg\\webapi\\controllers\\alumnocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{652EF7A4-138A-429B-A3C1-D0113D6641B8}|WebApi\\WebApi.csproj|solutionrelative:webapi\\controllers\\alumnocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BD380BCC-A8A7-4970-87B6-B691CDDBAFC0}|AccesoDatos\\AccesoDatos.csproj|c:\\users\\victor\\source\\repos\\schoolumg\\accesodatos\\operaciones\\profesordao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BD380BCC-A8A7-4970-87B6-B691CDDBAFC0}|AccesoDatos\\AccesoDatos.csproj|solutionrelative:accesodatos\\operaciones\\profesordao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BD380BCC-A8A7-4970-87B6-B691CDDBAFC0}|AccesoDatos\\AccesoDatos.csproj|c:\\users\\victor\\source\\repos\\schoolumg\\accesodatos\\operaciones\\calificaciondao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BD380BCC-A8A7-4970-87B6-B691CDDBAFC0}|AccesoDatos\\AccesoDatos.csproj|solutionrelative:accesodatos\\operaciones\\calificaciondao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BD380BCC-A8A7-4970-87B6-B691CDDBAFC0}|AccesoDatos\\AccesoDatos.csproj|c:\\users\\victor\\source\\repos\\schoolumg\\accesodatos\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BD380BCC-A8A7-4970-87B6-B691CDDBAFC0}|AccesoDatos\\AccesoDatos.csproj|solutionrelative:accesodatos\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BD380BCC-A8A7-4970-87B6-B691CDDBAFC0}|AccesoDatos\\AccesoDatos.csproj|c:\\users\\victor\\source\\repos\\schoolumg\\accesodatos\\operaciones\\alumnodao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BD380BCC-A8A7-4970-87B6-B691CDDBAFC0}|AccesoDatos\\AccesoDatos.csproj|solutionrelative:accesodatos\\operaciones\\alumnodao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BD380BCC-A8A7-4970-87B6-B691CDDBAFC0}|AccesoDatos\\AccesoDatos.csproj|c:\\users\\victor\\source\\repos\\schoolumg\\accesodatos\\models\\asignatura.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BD380BCC-A8A7-4970-87B6-B691CDDBAFC0}|AccesoDatos\\AccesoDatos.csproj|solutionrelative:accesodatos\\models\\asignatura.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BD380BCC-A8A7-4970-87B6-B691CDDBAFC0}|AccesoDatos\\AccesoDatos.csproj|c:\\users\\victor\\source\\repos\\schoolumg\\accesodatos\\models\\alumnoprofesor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BD380BCC-A8A7-4970-87B6-B691CDDBAFC0}|AccesoDatos\\AccesoDatos.csproj|solutionrelative:accesodatos\\models\\alumnoprofesor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BD380BCC-A8A7-4970-87B6-B691CDDBAFC0}|AccesoDatos\\AccesoDatos.csproj|c:\\users\\victor\\source\\repos\\schoolumg\\accesodatos\\models\\alumnoasignatura.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BD380BCC-A8A7-4970-87B6-B691CDDBAFC0}|AccesoDatos\\AccesoDatos.csproj|solutionrelative:accesodatos\\models\\alumnoasignatura.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BD380BCC-A8A7-4970-87B6-B691CDDBAFC0}|AccesoDatos\\AccesoDatos.csproj|c:\\users\\victor\\source\\repos\\schoolumg\\accesodatos\\models\\alumno.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BD380BCC-A8A7-4970-87B6-B691CDDBAFC0}|AccesoDatos\\AccesoDatos.csproj|solutionrelative:accesodatos\\models\\alumno.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BD380BCC-A8A7-4970-87B6-B691CDDBAFC0}|AccesoDatos\\AccesoDatos.csproj|c:\\users\\victor\\source\\repos\\schoolumg\\accesodatos\\context\\proyectocontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BD380BCC-A8A7-4970-87B6-B691CDDBAFC0}|AccesoDatos\\AccesoDatos.csproj|solutionrelative:accesodatos\\context\\proyectocontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "WeatherForecastController.cs",
+              "DocumentMoniker": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\WebApi\\Controllers\\WeatherForecastController.cs",
+              "RelativeDocumentMoniker": "WebApi\\Controllers\\WeatherForecastController.cs",
+              "ToolTip": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\WebApi\\Controllers\\WeatherForecastController.cs",
+              "RelativeToolTip": "WebApi\\Controllers\\WeatherForecastController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-02T21:39:29.012Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Matricula.cs",
+              "DocumentMoniker": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\AccesoDatos\\Models\\Matricula.cs",
+              "RelativeDocumentMoniker": "AccesoDatos\\Models\\Matricula.cs",
+              "ToolTip": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\AccesoDatos\\Models\\Matricula.cs",
+              "RelativeToolTip": "AccesoDatos\\Models\\Matricula.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-02T21:35:04.742Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Profesor.cs",
+              "DocumentMoniker": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\AccesoDatos\\Models\\Profesor.cs",
+              "RelativeDocumentMoniker": "AccesoDatos\\Models\\Profesor.cs",
+              "ToolTip": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\AccesoDatos\\Models\\Profesor.cs",
+              "RelativeToolTip": "AccesoDatos\\Models\\Profesor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-30T22:01:31.39Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "AlumnoDAO.cs",
+              "DocumentMoniker": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\AccesoDatos\\Operaciones\\AlumnoDAO.cs",
+              "RelativeDocumentMoniker": "AccesoDatos\\Operaciones\\AlumnoDAO.cs",
+              "ToolTip": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\AccesoDatos\\Operaciones\\AlumnoDAO.cs",
+              "RelativeToolTip": "AccesoDatos\\Operaciones\\AlumnoDAO.cs",
+              "ViewState": "AgIAALgAAAAAAAAAAAAAAM4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-30T21:11:35.875Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "CalificacionDAO.cs",
+              "DocumentMoniker": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\AccesoDatos\\Operaciones\\CalificacionDAO.cs",
+              "RelativeDocumentMoniker": "AccesoDatos\\Operaciones\\CalificacionDAO.cs",
+              "ToolTip": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\AccesoDatos\\Operaciones\\CalificacionDAO.cs",
+              "RelativeToolTip": "AccesoDatos\\Operaciones\\CalificacionDAO.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAYwDsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-02T21:25:21.85Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ProfesorDAO.cs",
+              "DocumentMoniker": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\AccesoDatos\\Operaciones\\ProfesorDAO.cs",
+              "RelativeDocumentMoniker": "AccesoDatos\\Operaciones\\ProfesorDAO.cs",
+              "ToolTip": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\AccesoDatos\\Operaciones\\ProfesorDAO.cs",
+              "RelativeToolTip": "AccesoDatos\\Operaciones\\ProfesorDAO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-30T21:57:08.668Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Class1.cs",
+              "DocumentMoniker": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\AccesoDatos\\Class1.cs",
+              "RelativeDocumentMoniker": "AccesoDatos\\Class1.cs",
+              "ToolTip": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\AccesoDatos\\Class1.cs",
+              "RelativeToolTip": "AccesoDatos\\Class1.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAIAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-30T20:03:56.747Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AlumnoController.cs",
+              "DocumentMoniker": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\WebApi\\Controllers\\AlumnoController.cs",
+              "RelativeDocumentMoniker": "WebApi\\Controllers\\AlumnoController.cs",
+              "ToolTip": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\WebApi\\Controllers\\AlumnoController.cs",
+              "RelativeToolTip": "WebApi\\Controllers\\AlumnoController.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAAwCkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-02T21:12:24.608Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Calificacion.cs",
+              "DocumentMoniker": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\AccesoDatos\\Models\\Calificacion.cs",
+              "RelativeDocumentMoniker": "AccesoDatos\\Models\\Calificacion.cs",
+              "ToolTip": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\AccesoDatos\\Models\\Calificacion.cs",
+              "RelativeToolTip": "AccesoDatos\\Models\\Calificacion.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-02T21:26:27.27Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CalificacionController.cs",
+              "DocumentMoniker": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\WebApi\\Controllers\\CalificacionController.cs",
+              "RelativeDocumentMoniker": "WebApi\\Controllers\\CalificacionController.cs",
+              "ToolTip": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\WebApi\\Controllers\\CalificacionController.cs",
+              "RelativeToolTip": "WebApi\\Controllers\\CalificacionController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-02T21:24:38.09Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ProfesorController.cs",
+              "DocumentMoniker": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\WebApi\\Controllers\\ProfesorController.cs",
+              "RelativeDocumentMoniker": "WebApi\\Controllers\\ProfesorController.cs",
+              "ToolTip": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\WebApi\\Controllers\\ProfesorController.cs",
+              "RelativeToolTip": "WebApi\\Controllers\\ProfesorController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-30T21:54:57.144Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Asignatura.cs",
+              "DocumentMoniker": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\AccesoDatos\\Models\\Asignatura.cs",
+              "RelativeDocumentMoniker": "AccesoDatos\\Models\\Asignatura.cs",
+              "ToolTip": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\AccesoDatos\\Models\\Asignatura.cs",
+              "RelativeToolTip": "AccesoDatos\\Models\\Asignatura.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-02T21:34:35.242Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "AlumnoProfesor.cs",
+              "DocumentMoniker": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\AccesoDatos\\Models\\AlumnoProfesor.cs",
+              "RelativeDocumentMoniker": "AccesoDatos\\Models\\AlumnoProfesor.cs",
+              "ToolTip": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\AccesoDatos\\Models\\AlumnoProfesor.cs",
+              "RelativeToolTip": "AccesoDatos\\Models\\AlumnoProfesor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-02T21:04:54.305Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "AlumnoAsignatura.cs",
+              "DocumentMoniker": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\AccesoDatos\\Models\\AlumnoAsignatura.cs",
+              "RelativeDocumentMoniker": "AccesoDatos\\Models\\AlumnoAsignatura.cs",
+              "ToolTip": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\AccesoDatos\\Models\\AlumnoAsignatura.cs",
+              "RelativeToolTip": "AccesoDatos\\Models\\AlumnoAsignatura.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-30T21:47:20.737Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Alumno.cs",
+              "DocumentMoniker": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\AccesoDatos\\Models\\Alumno.cs",
+              "RelativeDocumentMoniker": "AccesoDatos\\Models\\Alumno.cs",
+              "ToolTip": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\AccesoDatos\\Models\\Alumno.cs",
+              "RelativeToolTip": "AccesoDatos\\Models\\Alumno.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-02T21:29:55.779Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "ProyectoContext.cs",
+              "DocumentMoniker": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\AccesoDatos\\Context\\ProyectoContext.cs",
+              "RelativeDocumentMoniker": "AccesoDatos\\Context\\ProyectoContext.cs",
+              "ToolTip": "C:\\Users\\VICTOR\\source\\repos\\SchoolUMG\\AccesoDatos\\Context\\ProyectoContext.cs",
+              "RelativeToolTip": "AccesoDatos\\Context\\ProyectoContext.cs",
+              "ViewState": "AgIAAFAAAAAAAAAAAAAUwBgAAABNAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-30T21:09:37.479Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+C:\Users\VICTOR\source\repos\SchoolUMG\AccesoDatos\bin\Debug\net8.0\AccesoDatos.deps.json
+C:\Users\VICTOR\source\repos\SchoolUMG\AccesoDatos\bin\Debug\net8.0\AccesoDatos.runtimeconfig.json
+C:\Users\VICTOR\source\repos\SchoolUMG\AccesoDatos\bin\Debug\net8.0\AccesoDatos.dll
+C:\Users\VICTOR\source\repos\SchoolUMG\AccesoDatos\bin\Debug\net8.0\AccesoDatos.pdb
+C:\Users\VICTOR\source\repos\SchoolUMG\AccesoDatos\obj\Debug\net8.0\AccesoDatos.csproj.AssemblyReference.cache
+C:\Users\VICTOR\source\repos\SchoolUMG\AccesoDatos\obj\Debug\net8.0\AccesoDatos.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\VICTOR\source\repos\SchoolUMG\AccesoDatos\obj\Debug\net8.0\AccesoDatos.AssemblyInfoInputs.cache
+C:\Users\VICTOR\source\repos\SchoolUMG\AccesoDatos\obj\Debug\net8.0\AccesoDatos.AssemblyInfo.cs
+C:\Users\VICTOR\source\repos\SchoolUMG\AccesoDatos\obj\Debug\net8.0\AccesoDatos.csproj.CoreCompileInputs.cache
+C:\Users\VICTOR\source\repos\SchoolUMG\AccesoDatos\obj\Debug\net8.0\AccesoDatos.dll
+C:\Users\VICTOR\source\repos\SchoolUMG\AccesoDatos\obj\Debug\net8.0\refint\AccesoDatos.dll
+C:\Users\VICTOR\source\repos\SchoolUMG\AccesoDatos\obj\Debug\net8.0\AccesoDatos.pdb
+C:\Users\VICTOR\source\repos\SchoolUMG\AccesoDatos\obj\Debug\net8.0\AccesoDatos.genruntimeconfig.cache
+C:\Users\VICTOR\source\repos\SchoolUMG\AccesoDatos\obj\Debug\net8.0\ref\AccesoDatos.dll
