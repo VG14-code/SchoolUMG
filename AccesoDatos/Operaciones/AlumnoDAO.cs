@@ -1,207 +1,191 @@
 ﻿using AccesoDatos.Context;
 using AccesoDatos.Models;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
-using System.Net;
-using System.Text;
-using System.Threading.Tasks;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-
 
 namespace AccesoDatos.Operaciones
 {
     public class AlumnoDAO
     {
+        // Instancia del contexto de la base de datos (Entity Framework).
         public ProyectoContext contexto = new ProyectoContext();
 
-        public List<Alumno> seleccionarTodos()
+       
+        //Selecciona todos los alumnos de la base de datos.
+        public List<Alumno> seleccionarTodos() => contexto.Alumnos.ToList();
+
+        
+        // Busca un alumno por su ID.
+        public Alumno seleccionarId(int id) => contexto.Alumnos.Where(a => a.Id == id).FirstOrDefault();
+
+        
+        // Busca un alumno por su número de DNI.
+        public Alumno seleccionarPorDni(string dni) => contexto.Alumnos.Where(a => a.Dni.Equals(dni)).FirstOrDefault();
+
+        
+        // Inserta un nuevo alumno en la base de datos.
+        public void insertar(string dni, string nombre, string direccion, int edad, string email)
         {
-            var alumnos = contexto.Alumnos.ToList<Alumno>();
-            return alumnos;
+            // Valida que el alumno no exista antes de la inserción para evitar duplicados.
+            if (seleccionarPorDni(dni) != null)
+            {
+                throw new InvalidOperationException("El alumno con ese DNI ya existe.");
+            }
+
+            // Crea un nuevo objeto Alumno con los datos proporcionados.
+            Alumno alumno = new Alumno
+            {
+                Dni = dni,
+                Nombre = nombre,
+                Direccion = direccion,
+                Edad = edad,
+                Email = email
+            };
+
+            // Agrega el nuevo objeto al contexto y guarda los cambios en la base de datos.
+            contexto.Alumnos.Add(alumno);
+            contexto.SaveChanges();
         }
 
-        public Alumno seleccionarId(int id)
+        // Actualiza los datos de un alumno.
+        public void actualizar(int id, string dni, string nombre, string direccion, int edad, string email)
         {
-            var alumno = contexto.Alumnos.Where(a => a.Id == id).FirstOrDefault();
-            return alumno;
+            // Busca el alumno por su ID.
+            var alumno = seleccionarId(id);
+            if (alumno == null)
+            {
+                // Lanza una excepción si no se encuentra el alumno.
+                throw new KeyNotFoundException("No se encontró el alumno con el ID proporcionado.");
+            }
+
+            // Actualiza las propiedades del objeto encontrado.
+            alumno.Dni = dni;
+            alumno.Nombre = nombre;
+            alumno.Direccion = direccion;
+            alumno.Edad = edad;
+            alumno.Email = email;
+
+            // Guarda los cambios en la base de datos.
+            contexto.SaveChanges();
         }
 
-        public bool insertar(string dni, string nombre, string direccion, int? edad, string email)
+        // Inserta un nuevo alumno si no existe y lo matricula en una asignatura.
+        public void insertarYMatricular(Alumno alumnoParaMatricular, int id_asig)
         {
+            using var transaction = contexto.Database.BeginTransaction();
             try
             {
-                Alumno alumno = new Alumno();
-                alumno.Dni = dni;
-                alumno.Nombre = nombre;
-                alumno.Direccion = direccion;
-                alumno.Edad = edad;
-                alumno.Email = email;
-
-                contexto.Alumnos.Add(alumno);
+                // Insertar alumno en DB
+                contexto.Alumnos.Add(alumnoParaMatricular);
                 contexto.SaveChanges();
 
-                return true;
+                // Validar asignatura
+                var asignaturaExiste = contexto.Asignaturas.Any(a => a.Id == id_asig);
+                if (!asignaturaExiste)
+                    throw new InvalidOperationException($"La asignatura con Id {id_asig} no existe.");
+
+                // Insertar matrícula-
+                var nuevaMatricula = new Matricula
+                {
+                    AlumnoId = alumnoParaMatricular.Id,  // ahora tiene un valor real
+                    AsignaturaId = id_asig
+                };
+
+                contexto.Matriculas.Add(nuevaMatricula);
+                contexto.SaveChanges();
+
+                transaction.Commit();
             }
-            catch (Exception e)
+            catch (DbUpdateException dbEx)
             {
-                return false;
+                transaction.Rollback();
+                var inner = dbEx.InnerException?.Message;
+                throw new InvalidOperationException(
+                    $"Error de base de datos al insertar y matricular al alumno. Detalle: {inner}", dbEx);
             }
         }
 
-        public bool actualizar(int id, string dni, string nombre, string direccion, int? edad, string email)
-        {
-            try
-            {
-                var alumno = seleccionarId(id);
-                if (alumno == null)
-                {
-                    return false;
-                }
-                else
-                {
-                    alumno.Dni = dni;
-                    alumno.Nombre = nombre;
-                    alumno.Direccion = direccion;
-                    alumno.Edad = edad;
-                    alumno.Email = email;
 
-                    contexto.SaveChanges();
-                }
-
-                return true;
-            }
-            catch (Exception e)
-            {
-                return false;
-            }
-        }
-        public bool eliminar(int id)
+        // Elimina un alumno y todos sus datos relacionados (matrículas y calificaciones) en una transacción.
+        public void eliminarAlumno(int id)
         {
-            try
+            // Inicia una transacción para asegurar que todas las eliminaciones se hagan o se reviertan.
+            using (var transaction = contexto.Database.BeginTransaction())
             {
-                var alumno = seleccionarId(id);
-                if (alumno == null)
+                try
                 {
-                    return false;
-                }
-                else
-                {
+                    // Busca el alumno.
+                    var alumno = contexto.Alumnos.FirstOrDefault(a => a.Id == id);
+                    if (alumno == null)
+                    {
+                        throw new KeyNotFoundException("No se encontró el alumno para eliminar.");
+                    }
+
+                    // Elimina calificaciones asociadas.
+                    var calificaciones = contexto.Calificacions.Where(c => contexto.Matriculas.Any(m => m.AlumnoId == id && m.Id == c.MatriculaId));
+                    contexto.Calificacions.RemoveRange(calificaciones);
+
+                    // Elimina matrículas del alumno.
+                    var matriculas = contexto.Matriculas.Where(m => m.AlumnoId == id);
+                    contexto.Matriculas.RemoveRange(matriculas);
+
+                    // Elimina el alumno.
                     contexto.Alumnos.Remove(alumno);
+
+                    // Guarda los cambios y confirma la transacción.
                     contexto.SaveChanges();
-                    return true;
+                    transaction.Commit();
+                }
+                catch (Exception ex)
+                {
+                    // En caso de error, revierte la transacción para no dejar datos inconsistentes.
+                    transaction.Rollback();
+                    throw new InvalidOperationException("Error al eliminar el alumno y sus datos relacionados.", ex);
                 }
             }
-            catch (Exception e)
-            {
-                return false;
-            }
-        }
-
-        public List<AlumnoAsignatura> seleccionarAlumnosAsignaturas()
-        {
-            var query = from a in contexto.Alumnos
-                        join m in contexto.Matriculas on a.Id equals m.AlumnoId
-                        join asig in contexto.Asignaturas on m.AsignaturaId equals asig.Id
-                        select new AlumnoAsignatura
-                        {
-                            NombreAlumno = a.Nombre,
-                            NombreAsignatura = asig.Nombre
-                        };
-
-            return query.ToList();
         }
 
         public List<AlumnoProfesor> seleccionarAlumnosProfesor(string usuario)
         {
-            var query = from a in contexto.Alumnos
-                        join m in contexto.Matriculas on a.Id equals m.AlumnoId
-                        join asig in contexto.Asignaturas on m.AsignaturaId equals asig.Id
-                        where asig.Profesor == usuario
-                        select new AlumnoProfesor
-                        {
-                            Id = a.Id,
-                            Dni = a.Dni,
-                            Nombre = a.Nombre,
-                            Direccion = a.Direccion,
-                            Edad = a.Edad,
-                            Email = a.Email,
-                            Asignatura = asig.Nombre
-                        };
-
-            return query.ToList();
-        }
-        public Alumno seleccionarPorDni(string dni)
-        {
-            var alumno = contexto.Alumnos.Where(a => a.Dni.Equals(dni)).FirstOrDefault();
-            return alumno;
-        }
-
-        public bool insertarYMatricular(string dni, string nombre, string direccion, int? edad, string email, int id_asig)
-        {
             try
             {
-                var existe = seleccionarPorDni(dni);
-                if (existe == null)
+                // Valida el parámetro de entrada. Si es nulo o vacío.
+                if (string.IsNullOrEmpty(usuario))
                 {
-                    insertar(dni, nombre, direccion, edad, email);
-                    var insertado = seleccionarPorDni(dni);
-
-                    Matricula matricula = new Matricula();
-                    matricula.AlumnoId = insertado.Id;
-                    matricula.AsignaturaId = id_asig;
-
-                    contexto.Matriculas.Add(matricula);
-                    contexto.SaveChanges();
-                }
-                else
-                {
-                    Matricula matricula = new Matricula();
-                    matricula.AlumnoId = existe.Id;
-                    matricula.AsignaturaId = id_asig;
-
-                    contexto.Matriculas.Add(matricula);
-                    contexto.SaveChanges();
+                    // Lanza una excepción si el nombre de usuario es nulo o vacío, indicando que es un error del cliente.
+                    throw new ArgumentNullException(nameof(usuario), "El nombre de usuario del profesor no puede ser nulo o vacío.");
                 }
 
-                return true;
+                var query = from a in contexto.Alumnos
+                            join m in contexto.Matriculas on a.Id equals m.AlumnoId
+                            join asig in contexto.Asignaturas on m.AsignaturaId equals asig.Id
+                            where asig.Profesor == usuario
+                            select new AlumnoProfesor
+                            {
+                                Id = a.Id,
+                                Dni = a.Dni,
+                                Nombre = a.Nombre,
+                                Direccion = a.Direccion,
+                                Edad = a.Edad,
+                                Email = a.Email,
+                                Asignatura = asig.Nombre
+                            };
+
+               // Si la consulta no devuelve resultados, se retornará una lista vacía.
+                return query.ToList();
+            }
+            catch (DbUpdateException dbEx)
+            {
+                // Captura excepciones específicas de Entity Framework (problemas con la base de datos).
+                throw new InvalidOperationException("Error de base de datos al seleccionar alumnos del profesor.", dbEx);
             }
             catch (Exception ex)
             {
-                return false;
+                // Captura cualquier otra excepción genérica.
+                throw new Exception("Ocurrió un error inesperado al seleccionar alumnos del profesor.", ex);
             }
         }
-        public bool eliminarAlumno(int id)
-        {
-            try
-            {
-                var alumno = contexto.Alumnos.Where(a => a.Id == id).FirstOrDefault();
-                if (alumno != null)
-                {
-                    var matriculas = contexto.Matriculas.Where(m => m.AlumnoId == id);
-                    foreach (Matricula m in matriculas)
-                    {
-                        var calificaciones = contexto.Calificaciones.Where(c => c.MatriculaId == m.Id);
-                        contexto.Calificaciones.RemoveRange(calificaciones);
-                    }
-
-                    contexto.Matriculas.RemoveRange(matriculas);
-                    contexto.Alumnos.Remove(alumno);
-                    contexto.SaveChanges();
-                    return true;
-                }
-                else
-                {
-                    return false;
-                }
-            }
-            catch (Exception ex)
-            {
-                return false;
-            }
-        }
-
-
     }
 }

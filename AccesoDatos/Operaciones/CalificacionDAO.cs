@@ -1,60 +1,94 @@
 ﻿using AccesoDatos.Context;
 using AccesoDatos.Models;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace AccesoDatos.Operaciones
 {
     public class CalificacionDAO
     {
-        ProyectoContext contexto = new ProyectoContext();
+        private readonly ProyectoContext _contexto;
 
-        public List<Calificacion> seleccionar(int id)
+        // Constructor que inicializa el contexto de base de datos.
+        public CalificacionDAO()
         {
-            var calificaciones = contexto.Calificacions
-                                         .Where(c => c.MatriculaId == id)
-                                         .ToList();
-            return calificaciones;
+            _contexto = new ProyectoContext();
         }
 
-        public bool agregarCalificacion(Calificacion calificacion)
+        // Obtiene todas las calificaciones asociadas a una matrícula específica.
+        public List<Calificacion> SeleccionarPorMatricula(int idMatricula)
         {
-            try
-            {
-                contexto.Calificacions.Add(calificacion);
-                contexto.SaveChanges();
-                return true;
-            }
-            catch (Exception ex)
-            {
+            return _contexto.Calificacions
+                            .Where(c => c.MatriculaId == idMatricula)
+                            .AsNoTracking()
+                            .ToList();
+        }
+
+        // Inserta una nueva calificación en la base de datos.
+        public Calificacion AgregarCalificacion(Calificacion calificacion)
+        {
+            // Validar que la matrícula exista antes de insertar
+            bool existeMatricula = _contexto.Matriculas.Any(m => m.Id == calificacion.MatriculaId);
+            if (!existeMatricula)
+                throw new ArgumentException($"No existe la matrícula con ID {calificacion.MatriculaId}");
+
+            _contexto.Calificacions.Add(calificacion);
+            _contexto.SaveChanges();
+            return calificacion;
+        }
+
+        // Actualiza una calificación existente en la base de datos.
+        public Calificacion ActualizarCalificacion(Calificacion calificacion)
+        {
+            var existente = _contexto.Calificacions.Find(calificacion.Id);
+            if (existente == null)
+                return null; // No existe la calificación
+
+            // Actualizar campos
+            existente.Descripcion = calificacion.Descripcion;
+            existente.Nota = calificacion.Nota;
+            existente.Porcentaje = calificacion.Porcentaje;
+            existente.MatriculaId = calificacion.MatriculaId;
+
+            _contexto.SaveChanges();
+            return existente;
+        }
+
+        // Elimina una calificación según su ID.
+        public bool EliminarCalificacion(int id)
+        {
+            var calificacion = _contexto.Calificacions.Find(id);
+            if (calificacion == null)
                 return false;
-            }
+
+            _contexto.Calificacions.Remove(calificacion);
+            _contexto.SaveChanges();
+            return true;
         }
-        public bool eliminarCalificacion(int id)
+
+        // Obtiene calificaciones de alumnos filtrando por profesor de la asignatura
+        public List<CalificacionProfesor> SeleccionarPorProfesor(string profesorUsuario)
         {
-            try
-            {
-                var calificacion = contexto.Calificacions.Where(c => c.Id == id).FirstOrDefault();
+            var query = _contexto.Calificacions
+                .Include(c => c.Matricula)
+                    .ThenInclude(m => m.Alumno)
+                .Include(c => c.Matricula)
+                    .ThenInclude(m => m.Asignatura)
+                        .ThenInclude(a => a.ProfesorNavigation)  // usamos la navegación
+                .Where(c => c.Matricula.Asignatura.ProfesorNavigation.Usuario == profesorUsuario)
+                .Select(c => new CalificacionProfesor
+                {
+                    Id = c.Id,
+                    Descripcion = c.Descripcion,
+                    Nota = (double)c.Nota,
+                    MatriculaId = c.MatriculaId,
+                    AlumnoDni = c.Matricula.Alumno.Dni,
+                    AlumnoNombre = c.Matricula.Alumno.Nombre
+                });
 
-                if (calificacion != null)
-                {
-                    contexto.Calificacions.Remove(calificacion);
-                    contexto.SaveChanges();
-                    return true;
-                }
-                else
-                {
-                    return false;
-                }
-            }
-            catch (Exception ex)
-            {
-                return false;
-            }
+            return query.ToList();
         }
-
     }
 }

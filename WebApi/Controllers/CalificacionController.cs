@@ -1,7 +1,7 @@
-﻿using AccesoDatos.Operaciones;
-using Microsoft.AspNetCore.Http;
+﻿using AccesoDatos.Models;
+using AccesoDatos.Operaciones;
 using Microsoft.AspNetCore.Mvc;
-using AccesoDatos.Models;
+using System.Collections.Generic;
 
 namespace WebApi.Controllers
 {
@@ -9,22 +9,91 @@ namespace WebApi.Controllers
     [ApiController]
     public class CalificacionController : ControllerBase
     {
-        private CalificacionDAO calificacionDAO = new CalificacionDAO();
+        // Instancia interna del DAO para interactuar con la base de datos
+        private readonly CalificacionDAO _calificacionDAO = new CalificacionDAO();
 
-        [HttpGet("calificaciones")]
-        public List<Calificacion> get(int idMatricula)
+        // Obtiene todas las calificaciones de una matrícula específica.
+        [HttpGet("getCalificacionId/{idMatricula}")]
+        public ActionResult<List<Calificacion>> getCalificacionId(int idMatricula)
         {
-            return calificacionDAO.seleccionar(idMatricula);
+            try
+            {
+                var calificaciones = _calificacionDAO.SeleccionarPorMatricula(idMatricula);
+                if (calificaciones == null || calificaciones.Count == 0)
+                    return NotFound($"No se encontraron calificaciones para la matrícula {idMatricula}");
+                return Ok(calificaciones);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.ToString()); // para ver stacktrace completo
+            }
         }
-        [HttpPost("calificacion")]
-        public bool agregar([FromBody] Calificacion calificacion)
+
+
+        // Inserta una nueva calificación.
+        [HttpPost("insertCalificacion")]
+        public ActionResult<Calificacion> insertCalificacion([FromBody] Calificacion calificacion)
         {
-            return calificacionDAO.agregarCalificacion(calificacion);
+            if (calificacion == null)
+                return BadRequest("La calificación es obligatoria.");
+
+            try
+            {
+                var nueva = _calificacionDAO.AgregarCalificacion(calificacion);
+                return CreatedAtAction(nameof(getCalificacionId), new { idMatricula = nueva.MatriculaId }, nueva);
+            }
+            catch (System.ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+            catch (System.Exception ex)
+            {
+                return StatusCode(500, $"Error interno: {ex.Message}");
+            }
         }
-        [HttpDelete("calificacion")]
-        public bool eliminar(int id)
+
+        // Actualiza una calificación existente.
+        [HttpPut("actualizarCalificacion/{id}")]
+        public ActionResult<Calificacion> actualizarCalificacion(int id, [FromBody] Calificacion calificacion)
         {
-            return calificacionDAO.eliminarCalificacion(id);
+            if (calificacion == null)
+                return BadRequest("La calificación es obligatoria.");
+
+            calificacion.Id = id; // Asegurarse de que la calificación tenga el ID correcto
+
+            try
+            {
+                var actualizado = _calificacionDAO.ActualizarCalificacion(calificacion);
+                if (actualizado == null)
+                    return NotFound($"No existe la calificación con ID {id}");
+
+                return Ok(actualizado);
+            }
+            catch (System.Exception ex)
+            {
+                return StatusCode(500, $"Error interno: {ex.Message}");
+            }
+        }
+
+        // Elimina una calificación por su ID.
+        [HttpDelete("eliminarCalificacion/{id}")]
+        public IActionResult eliminarCalificacion(int id)
+        {
+            var eliminado = _calificacionDAO.EliminarCalificacion(id);
+
+            if (!eliminado)
+                return NotFound($"No existe la calificación con ID {id}");
+
+            return NoContent(); // Eliminación exitosa
+        }
+
+        [HttpGet("calificaciones/profesor/{usuario}")]
+        public ActionResult<List<CalificacionProfesor>> GetPorProfesor(string usuario)
+        {
+            var calificaciones = _calificacionDAO.SeleccionarPorProfesor(usuario);
+            if (calificaciones == null || !calificaciones.Any())
+                return NotFound($"No se encontraron calificaciones para el profesor {usuario}");
+            return Ok(calificaciones);
         }
     }
 }

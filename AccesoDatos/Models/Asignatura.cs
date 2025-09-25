@@ -11,9 +11,9 @@ public partial class Asignatura
 
     public int Creditos { get; set; }
 
-    public string Profesor { get; set; } = null!;
+    public string? Profesor { get; set; }
 
     public virtual ICollection<Matricula> Matriculas { get; set; } = new List<Matricula>();
 
-    public virtual Profesor ProfesorNavigation { get; set; } = null!;
+    public virtual Profesor? ProfesorNavigation { get; set; }
 }

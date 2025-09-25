@@ -1,7 +1,9 @@
-﻿using AccesoDatos.Models;
+﻿using Microsoft.AspNetCore.Mvc;
 using AccesoDatos.Operaciones;
+using AccesoDatos.Context;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+using AccesoDatos.Models;
+using System.Diagnostics.Eventing.Reader;
 
 namespace WebApi.Controllers
 {
@@ -12,18 +14,67 @@ namespace WebApi.Controllers
         public ProfesorDAO profesorDAO = new ProfesorDAO();
 
         [HttpPost("autenticacion")]
-        public string Login([FromBody] Profesor profe)
+        public string login([FromBody] Profesor profe)
         {
             var profesor = profesorDAO.login(profe.Usuario, profe.Pass);
 
-            if (profesor != null)
+            if(profesor != null) 
             {
                 return profesor.Usuario;
             }
-            else
+            else 
             {
-                return null;
+                    return null;
             }
         }
+
+    // Obtener todos los profesores
+[HttpGet("profesores")]
+        public ActionResult<List<Profesor>> getProfesores()
+        {
+            return profesorDAO.getProfesores();
+        }
+
+        // Obtener un profesor por usuario
+        [HttpGet("profesor/{usuario}")]
+        public ActionResult<Profesor> getProfesorID(string usuario)
+        {
+            var profesor = profesorDAO.getProfesorID(usuario);
+            if (profesor == null) return NotFound();
+            return profesor;
+        }
+
+        // Insertar un nuevo profesor
+        [HttpPost("profesor")]
+        public ActionResult insertarProfesor([FromBody] Profesor profesor)
+        {
+            profesorDAO.insertarProfesor(profesor);
+            return Ok("Profesor insertado correctamente");
+        }
+
+        // Actualizar un profesor existente
+        [HttpPut("profesor/{usuario}")]
+        public ActionResult actualizarProfesor(string usuario, [FromBody] Profesor profesor)
+        {
+            var profeExistente = profesorDAO.getProfesorID(usuario);
+            if (profeExistente == null) return NotFound();
+
+            profesor.Usuario = usuario; // aseguramos que el Usuario no cambie
+            profesorDAO.actualizarProfesor(profesor);
+            return Ok("Profesor actualizado correctamente");
+        }
+
+        // Eliminar un profesor por usuario
+        [HttpDelete("profesor/{usuario}")]
+        public ActionResult eliminarProfesor(string usuario)
+        {
+            var profeExistente = profesorDAO.getProfesorID(usuario);
+            if (profeExistente == null) return NotFound();
+
+            profesorDAO.eliminarProfesor(usuario);
+            return Ok("Professor eliminado correctamente");
+        }
+
     }
 }
+

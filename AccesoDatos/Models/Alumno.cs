@@ -11,11 +11,11 @@ public partial class Alumno
 
     public string Nombre { get; set; } = null!;
 
-    public string? Direccion { get; set; }
+    public string Direccion { get; set; } = null!;
 
-    public int? Edad { get; set; }
+    public int Edad { get; set; }
 
-    public string? Email { get; set; } = null!;
+    public string Email { get; set; } = null!;
 
     public virtual ICollection<Matricula> Matriculas { get; set; } = new List<Matricula>();
 }
