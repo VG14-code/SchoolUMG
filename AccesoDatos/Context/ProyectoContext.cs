@@ -30,9 +30,11 @@ public partial class ProyectoContext : DbContext
 
     public virtual DbSet<DistribucionCalificaciones> DistribucionCalificaciones { get; set; } // No tiene tabla asociada
 
+    public virtual DbSet<Producto> Productos { get; set; } 
+
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Server=localhost\\SQLEXPRESS;Database=proyecto;TrustServerCertificate=true;User Id=vmadrid;Password=V1g2M3b4;MultipleActiveResultSets=true");
+        => optionsBuilder.UseSqlServer("Server=localhost\\SQLEXPRESS;Database=proyecto;TrustServerCertificate=true;User Id=vmadrid;Password=admin;MultipleActiveResultSets=true");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -168,6 +170,20 @@ public partial class ProyectoContext : DbContext
             entity.Property(e => e.NombreAlumno).HasColumnName("NombreAlumno");
             entity.Property(e => e.NotaFinal).HasColumnName("NotaFinal");
         });
+
+        modelBuilder.Entity<Producto>(e =>
+        {
+            e.ToTable("producto");
+            e.HasKey(x => x.IdProducto);
+            e.Property(x => x.IdProducto).HasColumnName("idProducto");
+            e.Property(x => x.Descripcion).HasMaxLength(200).HasColumnName("descripcion");
+            e.Property(x => x.Stock).HasColumnName("stock");
+            e.Property(x => x.Precio).HasColumnType("decimal(10,2)").HasColumnName("precio");
+            e.Property(x => x.IdCategoria).HasColumnName("idCategoria");
+            e.Property(x => x.FechaIngreso).HasColumnName("fechaIngreso");
+            e.Property(x => x.FechaCaducidad).HasColumnName("fechaCaducidad");
+        });
+
 
         OnModelCreatingPartial(modelBuilder);
     }
